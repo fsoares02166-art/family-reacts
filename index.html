@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Reacts</title>
+<style>
+body{margin:0 auto;max-width:600px;padding:16px;background:#0b2a6b;color:#fff;font:16px system-ui}
+h1{color:#ffc928;text-shadow:0 3px #e4600f;text-align:center}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button,input,a.b{font:inherit;padding:10px 4px;border-radius:10px;border:0;margin:4px 0;text-align:center}
+button,a.b{background:#ffc928;color:#111;font-weight:700;text-decoration:none;display:inline-block;margin-right:6px}
+nav button{background:#123a8c;color:#fff;margin:0}
+nav .on{background:#ffc928;color:#111}
+input{width:100%;box-sizing:border-box}
+.c{background:#123a8c;border-radius:14px;padding:14px;margin:14px 0}
+img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+</style>
+<h1>👑 Family Reacts</h1>
+<nav></nav>
+<form id="f" hidden>
+<input name="t" placeholder="Nome do vídeo" required>
+<input name="u" type="url" placeholder="Link (https://...)" required>
+<input name="n" placeholder="Quem patrocinou" required>
+<input name="v" type="number" step="0.01" min="0.01" placeholder="Valor em R$" required>
+<button>Adicionar</button>
+</form>
+<div id="l"></div>
+<script>
+let L=[],p=0;
+try{L=JSON.parse(localStorage.getItem('patrocinados'))||[]}catch(e){}
+const nav=document.querySelector('nav');
+function el(t,x){const e=document.createElement(t);if(x)e.textContent=x;return e}
+function btn(x,f){const b=el('button',x);b.type='button';b.onclick=f;return b}
+function save(){localStorage.setItem('patrocinados',JSON.stringify(L));draw()}
+function draw(){
+nav.textContent='';
+['Início','Fila','Adicionar','Histórico'].forEach((n,i)=>{const b=btn(n,()=>{p=i;draw()});if(i==p)b.className='on';nav.append(b)});
+f.hidden=p!=2;l.textContent='';
+if(p==2)return;
+let r=L.filter(v=>v.done==(p==3)).sort((a,b)=>b.paid-a.paid||a.at-b.at);
+if(p==0)r=r.slice(0,1);
+if(!r.length)l.append(el('p','Nenhum vídeo aqui.'));
+r.forEach(v=>{
+const c=el('div');c.className='c';
+const m=v.u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/)([\w-]{11})/);
+if(m){const g=el('img');g.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';c.append(g)}
+c.append(el('h3',v.t),el('p',v.n+' • R$ '+(v.paid/100).toFixed(2).replace('.',',')));
+const a=el('a','Abrir vídeo');a.className='b';a.href=v.u;a.target='_blank';
+if(/^https:/.test(v.u))c.append(a);
+c.append(btn(v.done?'Voltar':'Já reagi',()=>{v.done=!v.done;save()}),btn('Remover',()=>{if(confirm('Remover?')){L=L.filter(x=>x!=v);save()}}));
+l.append(c)});
+}
+f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);
+L.push({t:d.get('t'),u:d.get('u'),n:d.get('n'),paid:Math.round(d.get('v')*100),done:false,at:Date.now()});
+f.reset();p=1;save()};
+draw();
+</script>
+</html>
