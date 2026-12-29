@@ -1,41 +1,67 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061126">
-<title>Family Reacts | Painel de vídeos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Reacts</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#030d20;--panel:#071a35;--panel2:#0b2447;--blue:#0868ed;--blue2:#1684ff;--yellow:#ffd21f;--orange:#ff8a00;--white:#f7f9ff;--muted:#b8c5d9;--line:#1c4b86;--green:#36df61}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#123d80 0,transparent 34rem),radial-gradient(#17417a55 1px,transparent 1.5px),var(--bg);background-size:auto,12px 12px,auto}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(100% - 28px,980px);margin:auto;padding:14px 0 48px}
-.hero{height:190px;position:relative;overflow:hidden;border:2px solid #ffbd1a;border-radius:20px;background:linear-gradient(115deg,#f28b00 0%,#f9b000 23%,#0759ce 24%,#082e79 100%);box-shadow:0 12px 30px #0008;display:flex;align-items:center;justify-content:center;text-align:center}.hero:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff0d 0deg 8deg,transparent 8deg 16deg)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:30px solid #ffffff0b;border-radius:50%;left:-140px;top:-180px;box-shadow:650px 150px 0 10px #ffffff08}.heroText{position:relative;z-index:1;text-shadow:0 4px 0 #08265b,0 6px 12px #0008}.hero h1{font:clamp(38px,8vw,64px)/.95 'Lilita One',sans-serif;margin:0;color:#fff}.hero .crown{font-size:32px;vertical-align:top}.hero p{margin:10px 0 0;font-size:clamp(12px,2.8vw,18px);font-weight:900;color:#fff}.live{position:absolute;z-index:2;right:12px;bottom:10px;padding:7px 12px;border-radius:30px;background:#03152c;border:1px solid #315b89;font-weight:900;color:var(--green);font-size:12px}.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0 24px;padding:6px;background:#08172d;border:1px solid #18375e;border-radius:17px}nav button{border:0;border-radius:12px;background:transparent;color:#d9e4f5;font-weight:900;padding:14px 5px;font-size:clamp(13px,3vw,17px)}nav button.active{background:linear-gradient(135deg,#0879ff,#0755cf);box-shadow:0 5px 0 #0345a5;color:#fff}
-.heading{display:flex;align-items:center;gap:13px;margin:20px 4px 14px}.playmark{font-size:45px;color:var(--yellow);line-height:1}.heading h2{font:clamp(27px,6vw,42px)/1 'Lilita One',sans-serif;margin:0}.heading p{margin:5px 0 0;color:#c1cde0;font-size:clamp(13px,3vw,17px)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.stat{min-height:100px;border:1px solid #1769d8;border-radius:17px;background:linear-gradient(145deg,#0d55bb,#082b68);display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px;box-shadow:inset 0 0 20px #1684ff20}.stat:nth-child(2){background:linear-gradient(145deg,#b85a00,#632a00);border-color:#ff8a00}.stat:nth-child(3){background:linear-gradient(145deg,#a87800,#523500);border-color:#eab500}.stat .ico{font-size:clamp(23px,5vw,34px)}.stat strong{display:block;font:clamp(23px,5vw,34px)/1 'Lilita One',sans-serif;color:#fff}.stat span{display:block;font-size:clamp(10px,2.5vw,14px);font-weight:800;color:#fff;margin-top:5px}
-.feature{overflow:hidden;border:3px solid var(--yellow);border-radius:23px;background:#06162e;box-shadow:0 12px 30px #0008;margin:18px 0}.ribbon{display:inline-block;margin:13px 14px 0;padding:9px 16px;background:linear-gradient(90deg,#ffd21f,#ff9d00);color:#201500;border-radius:12px;font-weight:1000;font-size:clamp(12px,3vw,17px);text-transform:uppercase}.thumb{display:block;width:100%;aspect-ratio:16/8.4;object-fit:cover;background:linear-gradient(135deg,#142c51,#071326)}.featureBody{padding:16px 17px 18px}.featureTitle{font-weight:1000;font-size:clamp(18px,4.5vw,26px);margin:0 0 5px}.sponsor{font-size:clamp(13px,3.3vw,18px);color:#c6d2e5;margin:0 0 14px}.sponsor b{color:#3994ff}.value{font:clamp(27px,6vw,42px)/1 'Lilita One',sans-serif;color:var(--yellow);margin:6px 0 17px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:14px;padding:13px 10px;background:linear-gradient(135deg,#087bff,#0754d2);color:#fff;font-weight:1000;font-size:clamp(13px,3vw,17px);text-decoration:none;text-align:center;display:flex;justify-content:center;align-items:center;gap:8px;min-height:49px}.btn.outline{background:transparent;border:2px solid #317de0}.btn.yellow{background:linear-gradient(135deg,#ffd21f,#ff9d00);color:#201500}.btn.danger{background:#76263a}.empty{border:1px dashed #37618e;background:#081a34;border-radius:18px;padding:28px 15px;text-align:center;color:#bdcce0}.empty strong{display:block;font-size:18px;color:white;margin-bottom:5px}
-.panel{background:#081a34;border:1px solid #28517e;border-radius:18px;padding:17px;margin:16px 0}.panel h3{font:25px 'Lilita One',sans-serif;margin:0 0 6px}.panel p{color:#bdcce0;font-size:13px;margin:0 0 15px}label{display:block;font-size:13px;font-weight:900;margin:12px 0 6px}input{width:100%;border:1px solid #39618b;border-radius:11px;padding:14px;background:#031126;color:white;outline:none}input:focus{border-color:#3c9aff;box-shadow:0 0 0 3px #1684ff33}.panel .btn{width:100%;margin-top:16px}.streamer{display:block;margin:22px auto 0;border:0;background:none;color:#a9bad1;text-decoration:underline;font-size:12px}footer{text-align:center;color:#7188a8;font-size:11px;margin:24px 0 0}[hidden]{display:none!important}
-@media(min-width:700px){.hero{height:245px}.stats{gap:16px}.stat{min-height:125px}.featureBody{padding:22px 26px}.thumb{aspect-ratio:16/7.5}}
-@media(max-width:430px){.wrap{width:calc(100% - 20px);padding-top:10px}.hero{height:145px;border-radius:15px}.live{font-size:10px}.stats{gap:6px}.stat{min-height:78px;gap:5px;padding:8px 3px;flex-direction:column;text-align:center;border-radius:12px}.stat span{margin-top:2px}.feature{border-radius:17px}.ribbon{margin:10px 9px 0;padding:7px 10px}.featureBody{padding:12px}.actions{gap:7px}.btn{min-height:44px;padding:10px 5px}}
-</style></head>
-<body><main class="wrap">
-<header class="hero"><div class="heroText"><h1><span class="crown">👑</span> FAMILY REACTS</h1><p>Painel oficial de patrocínios</p></div><div class="live"><i></i>FILA DE VÍDEOS</div></header>
-<nav id="nav"></nav><section id="content" aria-live="polite"></section>
-<button class="streamer" id="streamer">Área do streamer</button>
-<form class="panel" id="login" hidden><h3>Área do streamer</h3><label>E-mail</label><input name="email" type="email" autocomplete="username" required><label>Senha</label><input name="password" type="password" autocomplete="current-password" required><button class="btn yellow">Entrar</button></form>
-<footer>Family Reacts • Painel de vídeos da comunidade</footer></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+body{margin:0 auto;max-width:600px;padding:16px;background:radial-gradient(#ffffff18 1.5px,transparent 2px) 0 0/14px 14px,#0b2a6b;color:#fff;font:16px system-ui}
+h1,h3,b{font-family:'Lilita One',system-ui;font-weight:400}
+header{background:conic-gradient(from 0deg at 50% 50%,#ff8a00,#ffb000,#ff8a00,#1e7bff,#0b56d6,#1e7bff,#ff8a00);border:3px solid #ffc928;border-radius:18px;text-align:center}
+h1{font-size:2.6rem;margin:26px 0;color:#fff;text-shadow:0 4px #0b2a6b}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+button,input,a.b{font:inherit;padding:11px 6px;border-radius:12px;border:0;margin:4px 0;text-align:center}
+button,a.b{background:#ffc928;color:#111;font-weight:700;text-decoration:none;display:inline-block;margin-right:6px}
+nav button{background:#123a8c;color:#fff;margin:0;font-size:.9rem}
+nav .on{background:#ffc928;color:#111}
+input{width:100%;box-sizing:border-box}
+.c{background:#123a8c;border:2px solid #2f62c4;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 5px #061a47}
+.top{background:linear-gradient(135deg,#d9540a,#a83b00);border-color:#ffc928}
+h3{font-size:1.4rem;margin:8px 0}
+b{color:#ffe27a;font-size:1.6rem;display:block}
+.s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.s div{background:#123a8c;border-radius:14px;padding:10px 4px}
+img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+</style>
+<header><h1>👑 Family Reacts</h1></header>
+<nav></nav>
+<form id="f" hidden>
+<input name="t" placeholder="Nome do vídeo" required>
+<input name="u" type="url" placeholder="Link (https://...)" required>
+<input name="n" placeholder="Quem patrocinou" required>
+<input name="v" type="number" step="0.01" min="0.01" placeholder="Valor em R$" required>
+<button>Adicionar</button>
+</form>
+<div id="l"></div>
 <script>
-const sb=supabase.createClient('https://uighvasrfjcganoglgcp.supabase.co','sb_publishable_cjavdQu3szEKn3b65xdtjw_EkmplpTl');
-let rows=[],tab='Início',admin=false,loadError=false;const nav=document.querySelector('#nav'),root=document.querySelector('#content'),login=document.querySelector('#login'),streamer=document.querySelector('#streamer');
-const node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
-const videoId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/)([\w-]{11})/);return m&&m[1]};
-async function refresh(){const {data,error}=await sb.from('pedidos').select('*').order('criado',{ascending:true});loadError=!!error;if(!error)rows=data||[];render()}
-async function update(q){const {error}=await q;if(error)alert('Não foi possível concluir. Verifique as permissões do Supabase.');await refresh()}
-function button(text,fn,cls='btn'){const b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
-function empty(title,desc){const e=node('div',undefined,'empty');e.append(node('strong',title),node('span',desc));return e}
-function card(v,featured){const c=node('article',undefined,'feature');if(featured)c.append(node('div','👑 MAIOR PATROCÍNIO NA FILA','ribbon'));const id=videoId(v.link);if(id){const im=node('img',undefined,'thumb');im.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';im.alt='Miniatura do vídeo';im.loading='lazy';c.append(im)}const body=node('div',undefined,'featureBody');body.append(node('h3',v.titulo&&v.titulo!=='Vídeo patrocinado'?v.titulo:'React de vídeo enviado pela comunidade','featureTitle'),node('p','Patrocinado por '+(v.nome||'Anônimo'),'sponsor'));if(v.valor!==null&&v.valor!==undefined&&Number(v.valor)>0)body.append(node('div','R$ '+Number(v.valor).toFixed(2).replace('.',','),'value'));const actions=node('div',undefined,'actions');if(/^https:\/\//.test(v.link||'')){const a=node('a','▶ Abrir vídeo','btn');a.href=v.link;a.target='_blank';a.rel='noopener noreferrer';actions.append(a)}if(admin){actions.append(button(v.postado?'↶ Voltar para fila':'✓ Já reagi',()=>update(sb.from('pedidos').update({postado:!v.postado}).eq('id',v.id)),'btn outline'));actions.append(button('Remover',()=>{if(confirm('Remover este vídeo?'))update(sb.from('pedidos').delete().eq('id',v.id))},'btn danger'))}body.append(actions);c.append(body);return c}
-function render(){nav.replaceChildren();root.replaceChildren();const queue=rows.filter(x=>!x.postado),done=rows.filter(x=>x.postado);['Início','Fila','Histórico',...(admin?['Adicionar']:[])].forEach(t=>{const b=button(t,()=>{tab=t;render()},tab===t?'active':'');nav.append(b)});streamer.textContent=admin?'Sair da área do streamer':'Área do streamer';if(loadError){root.append(empty('Não foi possível carregar a fila','Atualize a página e tente novamente.'));return}
-if(tab==='Adicionar'&&admin){const f=node('form',undefined,'panel');f.innerHTML='<h3>Enviar vídeo para a fila</h3><p>Informe somente o link do vídeo e o nome de quem patrocinou.</p><label>Link do vídeo</label><input name="link" type="url" placeholder="Cole aqui o link do YouTube" required><label>Nome de quem patrocinou</label><input name="nome" maxlength="50" placeholder="Nome ou apelido" required><button class="btn yellow" type="submit">＋ Adicionar à fila</button>';f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f),link=String(d.get('link')).trim(),nome=String(d.get('nome')).trim();if(!videoId(link)){alert('Use um link válido de vídeo do YouTube.');return}const {error}=await sb.from('pedidos').insert({titulo:'Vídeo patrocinado',link,nome,postado:false});if(error){alert('O banco ainda exige um valor de patrocínio. Precisamos aplicar o pequeno ajuste SQL antes de cadastrar sem valor.');return}f.reset();tab='Fila';await refresh()}};root.append(f);return}
-if(tab==='Início'){const h=node('div',undefined,'heading');h.append(node('div','▶','playmark'));const tx=node('div');tx.append(node('h2','Próximo react'),node('p','O vídeo que vem a seguir na live'));h.append(tx);root.append(h);const stats=node('div',undefined,'stats');[[queue.length,'na fila','▶'],[done.length,'já reagidos','✓'],[rows.length,'vídeos recebidos','★']].forEach(([n,t,i])=>{const s=node('div',undefined,'stat');s.append(node('div',i,'ico'));const x=node('div');x.append(node('strong',String(n)),node('span',t));s.append(x);stats.append(s)});root.append(stats);if(queue.length)root.append(card(queue[0],true));else root.append(empty('A fila está vazia','Os vídeos enviados pela comunidade aparecerão aqui.'));return}
-const list=tab==='Fila'?queue:done;const h=node('div',undefined,'heading');h.append(node('div',tab==='Fila'?'☷':'◷','playmark'));const tx=node('div');tx.append(node('h2',tab==='Fila'?'Fila de vídeos':'Histórico'),node('p',tab==='Fila'?'Vídeos aguardando reação':'Vídeos que já receberam react'));h.append(tx);root.append(h);if(!list.length){root.append(empty(tab==='Fila'?'Nenhum vídeo aguardando':'O histórico está vazio','Quando houver atividade, ela aparecerá aqui.'));return}list.forEach((v,i)=>root.append(card(v,i===0&&tab==='Fila')))}
-streamer.onclick=async()=>{if(admin){await sb.auth.signOut();return}login.hidden=!login.hidden};login.onsubmit=async e=>{e.preventDefault();const d=new FormData(login);const {error}=await sb.auth.signInWithPassword({email:d.get('email'),password:d.get('password')});if(error)alert('E-mail ou senha incorretos.');else login.reset()};sb.auth.onAuthStateChange((event,session)=>{admin=!!session;login.hidden=true;if(!admin&&tab==='Adicionar')tab='Início';render()});refresh();setInterval(refresh,15000);
-</script></body></html>
+let L=[],p=0;
+try{L=JSON.parse(localStorage.getItem('patrocinados'))||[]}catch(e){}
+const nav=document.querySelector('nav');
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function el(t,x){const e=document.createElement(t);if(x!==undefined)e.textContent=x;return e}
+function btn(x,f){const b=el('button',x);b.type='button';b.onclick=f;return b}
+function save(){localStorage.setItem('patrocinados',JSON.stringify(L));draw()}
+function draw(){
+nav.textContent='';
+['Início','Fila','Adicionar','Histórico'].forEach((n,i)=>{const b=btn(n,()=>{p=i;draw()});if(i==p)b.className='on';nav.append(b)});
+f.hidden=p!=2;l.textContent='';
+if(p==2)return;
+let q=L.filter(v=>v.done==(p==3)).sort((a,b)=>b.paid-a.paid||a.at-b.at);
+let r=p==0?q.slice(0,1):q;
+if(!r.length)l.append(el('p','Nenhum vídeo aqui.'));
+r.forEach((v,k)=>{
+const c=el('div');c.className=k==0&&p<3?'c top':'c';
+const m=v.u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/)([\w-]{11})/);
+if(m){const g=el('img');g.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';c.append(g)}
+c.append(el('h3',v.t),el('div','Patrocinado por '+v.n),el('b',brl(v.paid)));
+const a=el('a','Abrir vídeo');a.className='b';a.href=v.u;a.target='_blank';
+if(/^https:/.test(v.u))c.append(a);
+c.append(btn(v.done?'Voltar':'Já reagi',()=>{v.done=!v.done;save()}),btn('Remover',()=>{if(confirm('Remover?')){L=L.filter(x=>x!=v);save()}}));
+l.append(c)});
+if(p==0){const s=el('div');s.className='s';
+const d=L.filter(v=>v.done).length;
+[[L.length-d,'na fila'],[d,'reagidos'],[brl(L.reduce((t,v)=>t+v.paid,0)),'em apoios']].forEach(([n,t])=>{const x=el('div');x.append(el('b',n),el('span',t));s.append(x)});
+l.append(s)}
+}
+f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);
+L.push({t:d.get('t'),u:d.get('u'),n:d.get('n'),paid:Math.round(d.get('v')*100),done:false,at:Date.now()});
+f.reset();p=1;save()};
+draw();
+</script>
+</html>
