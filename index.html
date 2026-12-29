@@ -5,7 +5,7 @@ body{margin:0 auto;max-width:600px;padding:16px;background:radial-gradient(#ffff
 h1,h3,b{font-family:'Lilita One',system-ui;font-weight:400}
 header{background:conic-gradient(from 0deg at 50% 50%,#ff8a00,#ffb000,#ff8a00,#1e7bff,#0b56d6,#1e7bff,#ff8a00);border:3px solid #ffc928;border-radius:18px;text-align:center}
 h1{font-size:2.6rem;margin:26px 0;color:#fff;text-shadow:0 4px #0b2a6b}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0}
 button,input,a.b{font:inherit;padding:11px 6px;border-radius:12px;border:0;margin:4px 0;text-align:center}
 button,a.b{background:#ffc928;color:#111;font-weight:700;text-decoration:none;display:inline-block;margin-right:6px}
 nav button{background:#123a8c;color:#fff;margin:0;font-size:.9rem}
@@ -18,50 +18,72 @@ b{color:#ffe27a;font-size:1.6rem;display:block}
 .s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .s div{background:#123a8c;border-radius:14px;padding:10px 4px}
 img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+footer{text-align:center;margin-top:28px}
+footer button{background:none;color:#c5d6ff;font-weight:400;font-size:.85rem}
 </style>
 <header><h1>👑 Family Reacts</h1></header>
 <nav></nav>
 <form id="f" hidden>
-<input name="t" placeholder="Nome do vídeo" required>
+<input name="t" placeholder="Nome do vídeo" required maxlength="80">
 <input name="u" type="url" placeholder="Link (https://...)" required>
-<input name="n" placeholder="Quem patrocinou" required>
+<input name="n" placeholder="Quem patrocinou (apelido)" required maxlength="30">
 <input name="v" type="number" step="0.01" min="0.01" placeholder="Valor em R$" required>
 <button>Adicionar</button>
 </form>
 <div id="l"></div>
+<footer>
+<form id="lg" hidden>
+<input name="e" type="email" placeholder="E-mail" required>
+<input name="s" type="password" placeholder="Senha" required>
+<button>Entrar</button>
+</form>
+<button id="ent" type="button">Área do streamer</button>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-let L=[],p=0;
-try{L=JSON.parse(localStorage.getItem('patrocinados'))||[]}catch(e){}
+const sb=supabase.createClient('https://uighvasrfjcganoglgcp.supabase.co','sb_publishable_cjavdQu3szEKn3b65xdtjw_EkmplpTl');
+let L=[],p=0,adm=false,erro=false;
 const nav=document.querySelector('nav');
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function el(t,x){const e=document.createElement(t);if(x!==undefined)e.textContent=x;return e}
 function btn(x,f){const b=el('button',x);b.type='button';b.onclick=f;return b}
-function save(){localStorage.setItem('patrocinados',JSON.stringify(L));draw()}
+async function load(){
+const {data,error}=await sb.from('pedidos').select('*').order('valor',{ascending:false}).order('criado');
+erro=!!error;if(!error)L=data;draw()}
+async function run(q){const {error}=await q;if(error)alert('Não foi possível salvar. Tente de novo.');load()}
 function draw(){
 nav.textContent='';
-['Início','Fila','Adicionar','Histórico'].forEach((n,i)=>{const b=btn(n,()=>{p=i;draw()});if(i==p)b.className='on';nav.append(b)});
-f.hidden=p!=2;l.textContent='';
-if(p==2)return;
-let q=L.filter(v=>v.done==(p==3)).sort((a,b)=>b.paid-a.paid||a.at-b.at);
-let r=p==0?q.slice(0,1):q;
-if(!r.length)l.append(el('p','Nenhum vídeo aqui.'));
+const tabs=['Início','Fila','Histórico'];if(adm)tabs.push('Adicionar');
+tabs.forEach((n,i)=>{const b=btn(n,()=>{p=i;draw()});if(i==p)b.className='on';nav.append(b)});
+f.hidden=p!=3;l.textContent='';
+ent.textContent=adm?'Sair da área do streamer':'Área do streamer';
+if(erro)l.append(el('p','Não consegui carregar a fila. Atualize a página em alguns instantes.'));
+if(p==3)return;
+const q=L.filter(v=>v.postado==(p==2));
+const r=p==0?q.slice(0,1):q;
+if(!erro&&!r.length)l.append(el('p','Nenhum vídeo aqui.'));
 r.forEach((v,k)=>{
-const c=el('div');c.className=k==0&&p<3?'c top':'c';
-const m=v.u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/)([\w-]{11})/);
-if(m){const g=el('img');g.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';c.append(g)}
-c.append(el('h3',v.t),el('div','Patrocinado por '+v.n),el('b',brl(v.paid)));
-const a=el('a','Abrir vídeo');a.className='b';a.href=v.u;a.target='_blank';
-if(/^https:/.test(v.u))c.append(a);
-c.append(btn(v.done?'Voltar':'Já reagi',()=>{v.done=!v.done;save()}),btn('Remover',()=>{if(confirm('Remover?')){L=L.filter(x=>x!=v);save()}}));
+const c=el('div');c.className=k==0&&p<2?'c top':'c';
+const m=v.link.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/)([\w-]{11})/);
+if(m){const g=el('img');g.alt='';g.src='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';c.append(g)}
+c.append(el('h3',v.titulo),el('div','Patrocinado por '+v.nome),el('b',brl(v.valor)));
+const a=el('a','Abrir vídeo');a.className='b';a.href=v.link;a.target='_blank';a.rel='noopener';
+if(/^https:/.test(v.link))c.append(a);
+if(adm)c.append(btn(v.postado?'Voltar':'Já reagi',()=>run(sb.from('pedidos').update({postado:!v.postado}).eq('id',v.id))),btn('Remover',()=>{if(confirm('Remover?'))run(sb.from('pedidos').delete().eq('id',v.id))}));
 l.append(c)});
-if(p==0){const s=el('div');s.className='s';
-const d=L.filter(v=>v.done).length;
-[[L.length-d,'na fila'],[d,'reagidos'],[brl(L.reduce((t,v)=>t+v.paid,0)),'em apoios']].forEach(([n,t])=>{const x=el('div');x.append(el('b',n),el('span',t));s.append(x)});
+if(p==0&&!erro){const s=el('div');s.className='s';
+const d=L.filter(v=>v.postado).length;
+[[L.length-d,'na fila'],[d,'reagidos'],[brl(L.reduce((t,v)=>t+v.valor,0)),'em apoios']].forEach(([n,t])=>{const x=el('div');x.append(el('b',n),el('span',t));s.append(x)});
 l.append(s)}
 }
 f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);
-L.push({t:d.get('t'),u:d.get('u'),n:d.get('n'),paid:Math.round(d.get('v')*100),done:false,at:Date.now()});
-f.reset();p=1;save()};
-draw();
+run(sb.from('pedidos').insert({titulo:d.get('t').trim(),link:d.get('u').trim(),nome:d.get('n').trim(),valor:Math.round(d.get('v')*100)}));
+f.reset();p=1};
+ent.onclick=async()=>{if(adm){await sb.auth.signOut();return}lg.hidden=!lg.hidden};
+lg.onsubmit=async e=>{e.preventDefault();const d=new FormData(lg);
+const {error}=await sb.auth.signInWithPassword({email:d.get('e'),password:d.get('s')});
+if(error)alert('E-mail ou senha incorretos.');else lg.reset()};
+sb.auth.onAuthStateChange((ev,s)=>{adm=!!s;lg.hidden=true;if(!adm&&p==3)p=0;draw()});
+load();setInterval(load,15000);
 </script>
 </html>
